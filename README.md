@@ -20,7 +20,8 @@ Wiederholung, einem Demo-Modus im Browser und optionalem Supabase-Backend.
 > hier veröffentlicht, mit KI-Unterstützung (Claude Code): neue Datenschicht,
 > Supabase mit Row Level Security, Demo-Modus, Offline-Synchronisation und Tests.
 
-<!-- Nach dem Deployment ergänzen: **Live-Demo:** https://DEINE-SEITE.netlify.app/#/demo -->
+**Live-Demo:** https://studyflash-bickhoff.netlify.app/#/demo (ohne Konto, alles bleibt
+im Browser)
 
 | Lernen | Die Originalfolie | Statistik |
 | --- | --- | --- |
