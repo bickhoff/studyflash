@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-900 text-white antialiased;
+  }
+
+  /* Fixed layer instead of background-attachment, which iOS does not support. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    /* The dark veil keeps text readable on the photo. */
+    background:
+      linear-gradient(rgb(0 10 10 / 0.12), rgb(0 10 10 / 0.3)),
+      url('/background.jpg') center / cover no-repeat #0f2a24;
+  }
+
+  .dark body::before {
+    filter: brightness(0.55);
+  }
+
+  kbd {
+    @apply rounded-md bg-black/25 px-2 py-0.5 font-mono text-xs;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto max-w-5xl px-4 py-4;
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .panel {
+    @apply rounded-2xl border border-white/15 bg-white/10 shadow-xl backdrop-blur-xl;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition;
+  }
+
+  .btn:disabled {
+    @apply pointer-events-none opacity-40;
+  }
+
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-500;
+  }
+
+  .btn-glass {
+    @apply border border-white/15 bg-white/10 hover:bg-white/20;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-500;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-white/15 bg-black/30 px-3 py-2 outline-none placeholder:text-white/40 focus:border-blue-400;
+  }
+
+  .modal {
+    @apply max-h-[95vh] rounded-2xl border border-white/15 bg-slate-800 p-5 text-white shadow-2xl backdrop:bg-black/70;
+    width: min(100% - 1rem, var(--modal-width, 56rem));
+  }
+}
+
+/* Feedback after rating a card. */
+@keyframes card-glow {
+  from {
+    box-shadow: 0 0 0 4px var(--glow);
+  }
+}
+
+@keyframes card-shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+.card-flash-again {
+  --glow: #f87171;
+  animation:
+    card-shake 0.3s,
+    card-glow 0.6s;
+}
+
+.card-flash-hard {
+  --glow: #fb923c;
+  animation: card-glow 0.6s;
+}
+
+.card-flash-good {
+  --glow: #60a5fa;
+  animation: card-glow 0.6s;
+}
+
+.card-flash-easy {
+  --glow: #34d399;
+  animation: card-glow 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='card-flash-'] {
+    animation: none;
+  }
+}
